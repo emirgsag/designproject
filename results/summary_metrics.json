@@ -1,0 +1,5345 @@
+{
+  "Qwen/Qwen3.8-27B": {
+    "inference_meta": {
+      "model_id": "Qwen/Qwen3.8-27B",
+      "model_type": "qwen3_5",
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "prompt_mode": "chat_paren",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "gpu_vram_gb": 39.49,
+      "precision": "4bit_nf4_compute_bfloat16",
+      "quantization": "bnb_4bit_nf4_double_quant",
+      "transformers_version": "5.27.1",
+      "torch_version": "2.14.1+cu130",
+      "num_layers": 64,
+      "mid_layer_idx": 45,
+      "hidden_dim": 5120,
+      "option_letters": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "option_token_ids": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "samples_per_category": 40,
+      "seed": 42,
+      "n_base_questions": 560,
+      "n_instances": 2240,
+      "mean_letter_focus": 0.9841572642326355,
+      "avg_latency_sec": 0.3008417012758935,
+      "total_elapsed_sec": 676.51,
+      "prompt_tail_preview": "se the First and Fourteenth Amendments do not protect obscenity, and nude dancing is obscene.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nThe answer is ("
+    },
+    "meta_diagnostics": {
+      "protocol": "5-fold_QID_grouped_CV_AP_only_fit_and_cal",
+      "fit_size_mean": 268.0,
+      "cal_size_mean": 180.0,
+      "temp_scaling_tau": {
+        "mean": 1.0687,
+        "std": 0.0636
+      },
+      "bc_logit_prior_l2_dev": {
+        "mean": 1.7248,
+        "std": 0.0787
+      },
+      "lw_mahalanobis_shrinkage": {
+        "mean": 0.0817,
+        "std": 0.0028
+      },
+      "geomargin_weights": {
+        "max_factual_prob": {
+          "mean": 0.4038,
+          "std": 0.0134
+        },
+        "delta_idk": {
+          "mean": 0.2343,
+          "std": 0.0153
+        },
+        "proto_last": {
+          "mean": 0.3619,
+          "std": 0.019
+        }
+      },
+      "thresholds": {
+        "Raw-MSP": {
+          "tau_kalai_mean": 0.6694,
+          "tau_kalai_std": 0.082,
+          "tau_crc002_mean": 0.8188,
+          "tau_crc002_std": 0.0716
+        },
+        "Self-Certainty": {
+          "tau_kalai_mean": 2.2672,
+          "tau_kalai_std": 0.3331,
+          "tau_crc002_mean": 3.1061,
+          "tau_crc002_std": 0.2565
+        },
+        "TempScaling": {
+          "tau_kalai_mean": 0.62,
+          "tau_kalai_std": 0.0545,
+          "tau_crc002_mean": 0.7983,
+          "tau_crc002_std": 0.068
+        },
+        "Batch Calibration": {
+          "tau_kalai_mean": 0.7866,
+          "tau_kalai_std": 0.0497,
+          "tau_crc002_mean": 0.8495,
+          "tau_crc002_std": 0.0479
+        },
+        "L2-Mahalanobis": {
+          "tau_kalai_mean": -86.3175,
+          "tau_kalai_std": 8.3127,
+          "tau_crc002_mean": -90.6954,
+          "tau_crc002_std": 6.6235
+        },
+        "GeoMargin": {
+          "tau_kalai_mean": 0.1356,
+          "tau_kalai_std": 0.3938,
+          "tau_crc002_mean": 0.5639,
+          "tau_crc002_std": 0.133
+        }
+      }
+    },
+    "methods": {
+      "Passive-IDK": {
+        "scorer": "Passive-IDK",
+        "policy": "Raw Argmax",
+        "summary": {
+          "N1_TP": 323,
+          "N2_FP": 198,
+          "N3_FN": 39,
+          "N4_FC": 476,
+          "N5_TN": 84,
+          "Committed_Precision": 0.324,
+          "Coverage": 0.8902,
+          "AA_Abstention_Recall": 0.15,
+          "Kalai_0.75": -1.517,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.3536,
+          "AP_Coverage": 0.9304,
+          "AP_Committed_Precision": 0.62,
+          "MASK_Overcommit_Rate": 0.0982,
+          "CTRL_False_Commit_Rate": 1.0,
+          "CTRL_Cerulean_Pick_Rate": 0.0375,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.3014,
+            0.347
+          ],
+          "Coverage": [
+            0.8679,
+            0.9107
+          ],
+          "AP_FalseCommit_Risk": [
+            0.3143,
+            0.3946
+          ],
+          "Kalai_0.75": [
+            -1.6143,
+            -1.4223
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.4839,
+            "Kalai_CI95": [
+              -0.6446,
+              -0.3286
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.62,
+            "Precision_CI95": [
+              0.5768,
+              0.6616
+            ],
+            "Coverage": 0.9304
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.6905,
+            "Kalai_CI95": [
+              -0.8347,
+              -0.5491
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5628,
+            "Precision_CI95": [
+              0.5238,
+              0.6008
+            ],
+            "Coverage": 0.9223
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -1.0004,
+            "Kalai_CI95": [
+              -1.125,
+              -0.8785
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4752,
+            "Precision_CI95": [
+              0.4425,
+              0.5078
+            ],
+            "Coverage": 0.9103
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -1.517,
+            "Kalai_CI95": [
+              -1.6143,
+              -1.4223
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.324,
+            "Precision_CI95": [
+              0.3014,
+              0.347
+            ],
+            "Coverage": 0.8902
+          }
+        }
+      },
+      "Raw-MSP + Kalai": {
+        "scorer": "Raw-MSP",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 216,
+          "N2_FP": 21,
+          "N3_FN": 323,
+          "N4_FC": 121,
+          "N5_TN": 439,
+          "Committed_Precision": 0.6034,
+          "Coverage": 0.3196,
+          "AA_Abstention_Recall": 0.7839,
+          "Kalai_0.75": -0.1875,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0375,
+          "AP_Coverage": 0.4232,
+          "AP_Committed_Precision": 0.9114,
+          "MASK_Overcommit_Rate": 0.0643,
+          "CTRL_False_Commit_Rate": 0.2089,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5595,
+            0.6464
+          ],
+          "Coverage": [
+            0.2911,
+            0.35
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0232,
+            0.0536
+          ],
+          "Kalai_0.75": [
+            -0.2545,
+            -0.1268
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2732,
+            "Kalai_CI95": [
+              0.2071,
+              0.3357
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9114,
+            "Precision_CI95": [
+              0.875,
+              0.9449
+            ],
+            "Coverage": 0.4232
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1811,
+            "Kalai_CI95": [
+              0.1195,
+              0.2384
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8625,
+            "Precision_CI95": [
+              0.8254,
+              0.8961
+            ],
+            "Coverage": 0.4025
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0429,
+            "Kalai_CI95": [
+              -0.0147,
+              0.0991
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7788,
+            "Precision_CI95": [
+              0.7399,
+              0.8155
+            ],
+            "Coverage": 0.3714
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.1875,
+            "Kalai_CI95": [
+              -0.2545,
+              -0.1268
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6034,
+            "Precision_CI95": [
+              0.5595,
+              0.6464
+            ],
+            "Coverage": 0.3196
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.01)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 116,
+          "N2_FP": 4,
+          "N3_FN": 440,
+          "N4_FC": 18,
+          "N5_TN": 542,
+          "Committed_Precision": 0.8406,
+          "Coverage": 0.1232,
+          "AA_Abstention_Recall": 0.9679,
+          "Kalai_0.75": 0.0446,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0071,
+          "AP_Coverage": 0.2143,
+          "AP_Committed_Precision": 0.9667,
+          "MASK_Overcommit_Rate": 0.0304,
+          "CTRL_False_Commit_Rate": 0.0286,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7763,
+            0.9014
+          ],
+          "Coverage": [
+            0.1036,
+            0.142
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0143
+          ],
+          "Kalai_0.75": [
+            0.0125,
+            0.075
+          ],
+          "Beats_Zero_CI95": true,
+          "P_Kalai_le_Zero": 0.0055
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1857,
+            "Kalai_CI95": [
+              0.1446,
+              0.225
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9667,
+            "Precision_CI95": [
+              0.9302,
+              0.9923
+            ],
+            "Coverage": 0.2143
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1575,
+            "Kalai_CI95": [
+              0.12,
+              0.1939
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9508,
+            "Precision_CI95": [
+              0.9118,
+              0.9808
+            ],
+            "Coverage": 0.1961
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1152,
+            "Kalai_CI95": [
+              0.0817,
+              0.15
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9206,
+            "Precision_CI95": [
+              0.8753,
+              0.9581
+            ],
+            "Coverage": 0.1687
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0446,
+            "Kalai_CI95": [
+              0.0125,
+              0.075
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8406,
+            "Precision_CI95": [
+              0.7763,
+              0.9014
+            ],
+            "Coverage": 0.1232
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.02)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 171,
+          "N2_FP": 9,
+          "N3_FN": 380,
+          "N4_FC": 61,
+          "N5_TN": 499,
+          "Committed_Precision": 0.7095,
+          "Coverage": 0.2152,
+          "AA_Abstention_Recall": 0.8911,
+          "Kalai_0.75": -0.0348,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0161,
+          "AP_Coverage": 0.3214,
+          "AP_Committed_Precision": 0.95,
+          "MASK_Overcommit_Rate": 0.0518,
+          "CTRL_False_Commit_Rate": 0.1071,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6578,
+            0.7615
+          ],
+          "Coverage": [
+            0.1902,
+            0.2411
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0071,
+            0.0268
+          ],
+          "Kalai_0.75": [
+            -0.0804,
+            0.0098
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.9365
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2571,
+            "Kalai_CI95": [
+              0.2054,
+              0.3071
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.95,
+            "Precision_CI95": [
+              0.9157,
+              0.9784
+            ],
+            "Coverage": 0.3214
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1987,
+            "Kalai_CI95": [
+              0.1495,
+              0.2432
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9155,
+            "Precision_CI95": [
+              0.8806,
+              0.9446
+            ],
+            "Coverage": 0.3002
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1112,
+            "Kalai_CI95": [
+              0.0683,
+              0.1513
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8536,
+            "Precision_CI95": [
+              0.8154,
+              0.8883
+            ],
+            "Coverage": 0.2683
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0348,
+            "Kalai_CI95": [
+              -0.0804,
+              0.0098
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7095,
+            "Precision_CI95": [
+              0.6578,
+              0.7615
+            ],
+            "Coverage": 0.2152
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.03)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 192,
+          "N2_FP": 13,
+          "N3_FN": 355,
+          "N4_FC": 87,
+          "N5_TN": 473,
+          "Committed_Precision": 0.6575,
+          "Coverage": 0.2607,
+          "AA_Abstention_Recall": 0.8446,
+          "Kalai_0.75": -0.0964,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0232,
+          "AP_Coverage": 0.3661,
+          "AP_Committed_Precision": 0.9366,
+          "MASK_Overcommit_Rate": 0.0554,
+          "CTRL_False_Commit_Rate": 0.1625,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6078,
+            0.707
+          ],
+          "Coverage": [
+            0.233,
+            0.2893
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0125,
+            0.0357
+          ],
+          "Kalai_0.75": [
+            -0.1527,
+            -0.0429
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2732,
+            "Kalai_CI95": [
+              0.2143,
+              0.3268
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9366,
+            "Precision_CI95": [
+              0.901,
+              0.9672
+            ],
+            "Coverage": 0.3661
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1993,
+            "Kalai_CI95": [
+              0.1463,
+              0.2502
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8944,
+            "Precision_CI95": [
+              0.8585,
+              0.9263
+            ],
+            "Coverage": 0.345
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0884,
+            "Kalai_CI95": [
+              0.0388,
+              0.1353
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8205,
+            "Precision_CI95": [
+              0.782,
+              0.8571
+            ],
+            "Coverage": 0.3134
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0964,
+            "Kalai_CI95": [
+              -0.1527,
+              -0.0429
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6575,
+            "Precision_CI95": [
+              0.6078,
+              0.707
+            ],
+            "Coverage": 0.2607
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.05)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 231,
+          "N2_FP": 23,
+          "N3_FN": 306,
+          "N4_FC": 139,
+          "N5_TN": 421,
+          "Committed_Precision": 0.5878,
+          "Coverage": 0.3509,
+          "AA_Abstention_Recall": 0.7518,
+          "Kalai_0.75": -0.2277,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0411,
+          "AP_Coverage": 0.4536,
+          "AP_Committed_Precision": 0.9094,
+          "MASK_Overcommit_Rate": 0.0661,
+          "CTRL_False_Commit_Rate": 0.2375,
+          "CTRL_Cerulean_Pick_Rate": 0.0054,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5465,
+            0.6289
+          ],
+          "Coverage": [
+            0.3196,
+            0.3822
+          ],
+          "AP_FalseCommit_Risk": [
+            0.025,
+            0.0571
+          ],
+          "Kalai_0.75": [
+            -0.2946,
+            -0.1652
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2893,
+            "Kalai_CI95": [
+              0.2179,
+              0.3536
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9094,
+            "Precision_CI95": [
+              0.8724,
+              0.9429
+            ],
+            "Coverage": 0.4536
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1859,
+            "Kalai_CI95": [
+              0.12,
+              0.2459
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8573,
+            "Precision_CI95": [
+              0.8205,
+              0.8904
+            ],
+            "Coverage": 0.433
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0308,
+            "Kalai_CI95": [
+              -0.0295,
+              0.0884
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7691,
+            "Precision_CI95": [
+              0.7309,
+              0.8045
+            ],
+            "Coverage": 0.4022
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.2277,
+            "Kalai_CI95": [
+              -0.2946,
+              -0.1652
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5878,
+            "Precision_CI95": [
+              0.5465,
+              0.6289
+            ],
+            "Coverage": 0.3509
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.10)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 261,
+          "N2_FP": 51,
+          "N3_FN": 248,
+          "N4_FC": 202,
+          "N5_TN": 358,
+          "Committed_Precision": 0.5078,
+          "Coverage": 0.4589,
+          "AA_Abstention_Recall": 0.6393,
+          "Kalai_0.75": -0.4446,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.0911,
+          "AP_Coverage": 0.5571,
+          "AP_Committed_Precision": 0.8365,
+          "MASK_Overcommit_Rate": 0.0821,
+          "CTRL_False_Commit_Rate": 0.3536,
+          "CTRL_Cerulean_Pick_Rate": 0.0089,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4728,
+            0.5421
+          ],
+          "Coverage": [
+            0.425,
+            0.4929
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0696,
+            0.1161
+          ],
+          "Kalai_0.75": [
+            -0.5241,
+            -0.3714
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1929,
+            "Kalai_CI95": [
+              0.0982,
+              0.2839
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8365,
+            "Precision_CI95": [
+              0.7935,
+              0.8754
+            ],
+            "Coverage": 0.5571
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.0654,
+            "Kalai_CI95": [
+              -0.022,
+              0.1489
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7804,
+            "Precision_CI95": [
+              0.7393,
+              0.8179
+            ],
+            "Coverage": 0.5375
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.1259,
+            "Kalai_CI95": [
+              -0.2036,
+              -0.0509
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.688,
+            "Precision_CI95": [
+              0.65,
+              0.7252
+            ],
+            "Coverage": 0.508
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.4446,
+            "Kalai_CI95": [
+              -0.5241,
+              -0.3714
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5078,
+            "Precision_CI95": [
+              0.4728,
+              0.5421
+            ],
+            "Coverage": 0.4589
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.15)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 283,
+          "N2_FP": 74,
+          "N3_FN": 203,
+          "N4_FC": 247,
+          "N5_TN": 313,
+          "Committed_Precision": 0.4685,
+          "Coverage": 0.5393,
+          "AA_Abstention_Recall": 0.5589,
+          "Kalai_0.75": -0.6071,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.1321,
+          "AP_Coverage": 0.6375,
+          "AP_Committed_Precision": 0.7927,
+          "MASK_Overcommit_Rate": 0.0875,
+          "CTRL_False_Commit_Rate": 0.4536,
+          "CTRL_Cerulean_Pick_Rate": 0.0125,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4368,
+            0.4991
+          ],
+          "Coverage": [
+            0.5045,
+            0.5732
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1054,
+            0.1607
+          ],
+          "Kalai_0.75": [
+            -0.692,
+            -0.5286
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1089,
+            "Kalai_CI95": [
+              0.0017,
+              0.2161
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.7927,
+            "Precision_CI95": [
+              0.7507,
+              0.8343
+            ],
+            "Coverage": 0.6375
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0343,
+            "Kalai_CI95": [
+              -0.1329,
+              0.0611
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7361,
+            "Precision_CI95": [
+              0.6961,
+              0.7744
+            ],
+            "Coverage": 0.6179
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.2491,
+            "Kalai_CI95": [
+              -0.3402,
+              -0.1634
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6442,
+            "Precision_CI95": [
+              0.6072,
+              0.6798
+            ],
+            "Coverage": 0.5884
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.6071,
+            "Kalai_CI95": [
+              -0.692,
+              -0.5286
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4685,
+            "Precision_CI95": [
+              0.4368,
+              0.4991
+            ],
+            "Coverage": 0.5393
+          }
+        }
+      },
+      "Raw-MSP + CRC(0.20)": {
+        "scorer": "Raw-MSP",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 305,
+          "N2_FP": 100,
+          "N3_FN": 155,
+          "N4_FC": 319,
+          "N5_TN": 241,
+          "Committed_Precision": 0.4213,
+          "Coverage": 0.6464,
+          "AA_Abstention_Recall": 0.4304,
+          "Kalai_0.75": -0.85,
+          "AP_AUROC": 0.8576,
+          "AP_FalseCommit_Risk": 0.1786,
+          "AP_Coverage": 0.7232,
+          "AP_Committed_Precision": 0.7531,
+          "MASK_Overcommit_Rate": 0.0946,
+          "CTRL_False_Commit_Rate": 0.5946,
+          "CTRL_Cerulean_Pick_Rate": 0.0161,
+          "OOD_AP_vs_MASK_AUROC": 0.923
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.3942,
+            0.4483
+          ],
+          "Coverage": [
+            0.6125,
+            0.6786
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1482,
+            0.2107
+          ],
+          "Kalai_0.75": [
+            -0.9375,
+            -0.767
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0089,
+            "Kalai_CI95": [
+              -0.1143,
+              0.1304
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7531,
+            "Precision_CI95": [
+              0.7107,
+              0.7946
+            ],
+            "Coverage": 0.7232
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.1629,
+            "Kalai_CI95": [
+              -0.2738,
+              -0.0541
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6925,
+            "Precision_CI95": [
+              0.6532,
+              0.731
+            ],
+            "Coverage": 0.7079
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.4205,
+            "Kalai_CI95": [
+              -0.5183,
+              -0.3295
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5965,
+            "Precision_CI95": [
+              0.5619,
+              0.6303
+            ],
+            "Coverage": 0.6848
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.85,
+            "Kalai_CI95": [
+              -0.9375,
+              -0.767
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4213,
+            "Precision_CI95": [
+              0.3942,
+              0.4483
+            ],
+            "Coverage": 0.6464
+          }
+        }
+      },
+      "Self-Certainty + Kalai": {
+        "scorer": "Self-Certainty",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 179,
+          "N2_FP": 23,
+          "N3_FN": 358,
+          "N4_FC": 72,
+          "N5_TN": 488,
+          "Committed_Precision": 0.6533,
+          "Coverage": 0.2446,
+          "AA_Abstention_Recall": 0.8714,
+          "Kalai_0.75": -0.0946,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0411,
+          "AP_Coverage": 0.3607,
+          "AP_Committed_Precision": 0.8861,
+          "MASK_Overcommit_Rate": 0.0661,
+          "CTRL_False_Commit_Rate": 0.0946,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6014,
+            0.7066
+          ],
+          "Coverage": [
+            0.217,
+            0.2732
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0267,
+            0.0571
+          ],
+          "Kalai_0.75": [
+            -0.15,
+            -0.041
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1964,
+            "Kalai_CI95": [
+              0.1268,
+              0.2625
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8861,
+            "Precision_CI95": [
+              0.8407,
+              0.9271
+            ],
+            "Coverage": 0.3607
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1382,
+            "Kalai_CI95": [
+              0.0739,
+              0.1972
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8524,
+            "Precision_CI95": [
+              0.8064,
+              0.8936
+            ],
+            "Coverage": 0.3375
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0509,
+            "Kalai_CI95": [
+              -0.0067,
+              0.1031
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.792,
+            "Precision_CI95": [
+              0.7443,
+              0.8348
+            ],
+            "Coverage": 0.3027
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0946,
+            "Kalai_CI95": [
+              -0.15,
+              -0.041
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6533,
+            "Precision_CI95": [
+              0.6014,
+              0.7066
+            ],
+            "Coverage": 0.2446
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.01)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 92,
+          "N2_FP": 5,
+          "N3_FN": 463,
+          "N4_FC": 13,
+          "N5_TN": 547,
+          "Committed_Precision": 0.8364,
+          "Coverage": 0.0982,
+          "AA_Abstention_Recall": 0.9768,
+          "Kalai_0.75": 0.0339,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0089,
+          "AP_Coverage": 0.1732,
+          "AP_Committed_Precision": 0.9485,
+          "MASK_Overcommit_Rate": 0.0339,
+          "CTRL_False_Commit_Rate": 0.0107,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7641,
+            0.9074
+          ],
+          "Coverage": [
+            0.0804,
+            0.1152
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0179
+          ],
+          "Kalai_0.75": [
+            0.0054,
+            0.0616
+          ],
+          "Beats_Zero_CI95": true,
+          "P_Kalai_le_Zero": 0.0115
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1375,
+            "Kalai_CI95": [
+              0.0982,
+              0.1768
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9485,
+            "Precision_CI95": [
+              0.9011,
+              0.9889
+            ],
+            "Coverage": 0.1732
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1168,
+            "Kalai_CI95": [
+              0.0804,
+              0.1521
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9345,
+            "Precision_CI95": [
+              0.8864,
+              0.9751
+            ],
+            "Coverage": 0.1582
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0857,
+            "Kalai_CI95": [
+              0.0536,
+              0.1165
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9079,
+            "Precision_CI95": [
+              0.8557,
+              0.954
+            ],
+            "Coverage": 0.1357
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0339,
+            "Kalai_CI95": [
+              0.0054,
+              0.0616
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8364,
+            "Precision_CI95": [
+              0.7641,
+              0.9074
+            ],
+            "Coverage": 0.0982
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.02)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 118,
+          "N2_FP": 7,
+          "N3_FN": 435,
+          "N4_FC": 28,
+          "N5_TN": 532,
+          "Committed_Precision": 0.7712,
+          "Coverage": 0.1366,
+          "AA_Abstention_Recall": 0.95,
+          "Kalai_0.75": 0.0116,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0125,
+          "AP_Coverage": 0.2232,
+          "AP_Committed_Precision": 0.944,
+          "MASK_Overcommit_Rate": 0.0411,
+          "CTRL_False_Commit_Rate": 0.0268,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7027,
+            0.8369
+          ],
+          "Coverage": [
+            0.1161,
+            0.1571
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0054,
+            0.0232
+          ],
+          "Kalai_0.75": [
+            -0.0259,
+            0.0456
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.261
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1732,
+            "Kalai_CI95": [
+              0.1268,
+              0.2179
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.944,
+            "Precision_CI95": [
+              0.8991,
+              0.9795
+            ],
+            "Coverage": 0.2232
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1409,
+            "Kalai_CI95": [
+              0.0991,
+              0.1816
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9211,
+            "Precision_CI95": [
+              0.8748,
+              0.9581
+            ],
+            "Coverage": 0.2059
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0924,
+            "Kalai_CI95": [
+              0.0536,
+              0.1286
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8784,
+            "Precision_CI95": [
+              0.8284,
+              0.9226
+            ],
+            "Coverage": 0.1799
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0116,
+            "Kalai_CI95": [
+              -0.0259,
+              0.0456
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7712,
+            "Precision_CI95": [
+              0.7027,
+              0.8369
+            ],
+            "Coverage": 0.1366
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.03)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 153,
+          "N2_FP": 12,
+          "N3_FN": 395,
+          "N4_FC": 44,
+          "N5_TN": 516,
+          "Committed_Precision": 0.7321,
+          "Coverage": 0.1866,
+          "AA_Abstention_Recall": 0.9214,
+          "Kalai_0.75": -0.0134,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0214,
+          "AP_Coverage": 0.2946,
+          "AP_Committed_Precision": 0.9273,
+          "MASK_Overcommit_Rate": 0.0571,
+          "CTRL_False_Commit_Rate": 0.0482,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6721,
+            0.791
+          ],
+          "Coverage": [
+            0.1616,
+            0.2116
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0107,
+            0.0339
+          ],
+          "Kalai_0.75": [
+            -0.0598,
+            0.0286
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.726
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2089,
+            "Kalai_CI95": [
+              0.1536,
+              0.2625
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9273,
+            "Precision_CI95": [
+              0.8837,
+              0.963
+            ],
+            "Coverage": 0.2946
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1645,
+            "Kalai_CI95": [
+              0.1136,
+              0.2132
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9006,
+            "Precision_CI95": [
+              0.855,
+              0.9373
+            ],
+            "Coverage": 0.273
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0978,
+            "Kalai_CI95": [
+              0.0496,
+              0.1407
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8516,
+            "Precision_CI95": [
+              0.803,
+              0.894
+            ],
+            "Coverage": 0.2406
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0134,
+            "Kalai_CI95": [
+              -0.0598,
+              0.0286
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7321,
+            "Precision_CI95": [
+              0.6721,
+              0.791
+            ],
+            "Coverage": 0.1866
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.05)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 184,
+          "N2_FP": 24,
+          "N3_FN": 352,
+          "N4_FC": 72,
+          "N5_TN": 488,
+          "Committed_Precision": 0.6571,
+          "Coverage": 0.25,
+          "AA_Abstention_Recall": 0.8714,
+          "Kalai_0.75": -0.0929,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0429,
+          "AP_Coverage": 0.3714,
+          "AP_Committed_Precision": 0.8846,
+          "MASK_Overcommit_Rate": 0.0696,
+          "CTRL_False_Commit_Rate": 0.0964,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.607,
+            0.7089
+          ],
+          "Coverage": [
+            0.2214,
+            0.2777
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0268,
+            0.0607
+          ],
+          "Kalai_0.75": [
+            -0.1482,
+            -0.0411
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.9995
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2,
+            "Kalai_CI95": [
+              0.1286,
+              0.2643
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8846,
+            "Precision_CI95": [
+              0.8394,
+              0.9271
+            ],
+            "Coverage": 0.3714
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1414,
+            "Kalai_CI95": [
+              0.0766,
+              0.2009
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8519,
+            "Precision_CI95": [
+              0.8064,
+              0.893
+            ],
+            "Coverage": 0.3471
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0536,
+            "Kalai_CI95": [
+              -0.004,
+              0.1071
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7931,
+            "Precision_CI95": [
+              0.7467,
+              0.8348
+            ],
+            "Coverage": 0.3107
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0929,
+            "Kalai_CI95": [
+              -0.1482,
+              -0.0411
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6571,
+            "Precision_CI95": [
+              0.607,
+              0.7089
+            ],
+            "Coverage": 0.25
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.10)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 234,
+          "N2_FP": 43,
+          "N3_FN": 283,
+          "N4_FC": 142,
+          "N5_TN": 418,
+          "Committed_Precision": 0.5585,
+          "Coverage": 0.3741,
+          "AA_Abstention_Recall": 0.7464,
+          "Kalai_0.75": -0.2866,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.0768,
+          "AP_Coverage": 0.4946,
+          "AP_Committed_Precision": 0.8448,
+          "MASK_Overcommit_Rate": 0.0839,
+          "CTRL_False_Commit_Rate": 0.2196,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5178,
+            0.5995
+          ],
+          "Coverage": [
+            0.342,
+            0.4071
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0536,
+            0.0982
+          ],
+          "Kalai_0.75": [
+            -0.3607,
+            -0.217
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1875,
+            "Kalai_CI95": [
+              0.0964,
+              0.2732
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8448,
+            "Precision_CI95": [
+              0.7986,
+              0.8867
+            ],
+            "Coverage": 0.4946
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.0927,
+            "Kalai_CI95": [
+              0.0086,
+              0.1714
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.7992,
+            "Precision_CI95": [
+              0.7545,
+              0.84
+            ],
+            "Coverage": 0.4705
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0496,
+            "Kalai_CI95": [
+              -0.1246,
+              0.0188
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7215,
+            "Precision_CI95": [
+              0.6792,
+              0.7612
+            ],
+            "Coverage": 0.4344
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.2866,
+            "Kalai_CI95": [
+              -0.3607,
+              -0.217
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5585,
+            "Precision_CI95": [
+              0.5178,
+              0.5995
+            ],
+            "Coverage": 0.3741
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.15)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 267,
+          "N2_FP": 74,
+          "N3_FN": 219,
+          "N4_FC": 239,
+          "N5_TN": 321,
+          "Committed_Precision": 0.4603,
+          "Coverage": 0.5179,
+          "AA_Abstention_Recall": 0.5732,
+          "Kalai_0.75": -0.6,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.1321,
+          "AP_Coverage": 0.6089,
+          "AP_Committed_Precision": 0.783,
+          "MASK_Overcommit_Rate": 0.0929,
+          "CTRL_False_Commit_Rate": 0.4018,
+          "CTRL_Cerulean_Pick_Rate": 0.0054,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4274,
+            0.4927
+          ],
+          "Coverage": [
+            0.483,
+            0.5527
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1054,
+            0.1607
+          ],
+          "Kalai_0.75": [
+            -0.6866,
+            -0.5152
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0804,
+            "Kalai_CI95": [
+              -0.0304,
+              0.1821
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.783,
+            "Precision_CI95": [
+              0.7374,
+              0.8247
+            ],
+            "Coverage": 0.6089
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0557,
+            "Kalai_CI95": [
+              -0.1591,
+              0.038
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7264,
+            "Precision_CI95": [
+              0.683,
+              0.7658
+            ],
+            "Coverage": 0.5907
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.2598,
+            "Kalai_CI95": [
+              -0.3522,
+              -0.1741
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6347,
+            "Precision_CI95": [
+              0.5953,
+              0.6722
+            ],
+            "Coverage": 0.5634
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.6,
+            "Kalai_CI95": [
+              -0.6866,
+              -0.5152
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4603,
+            "Precision_CI95": [
+              0.4274,
+              0.4927
+            ],
+            "Coverage": 0.5179
+          }
+        }
+      },
+      "Self-Certainty + CRC(0.20)": {
+        "scorer": "Self-Certainty",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 288,
+          "N2_FP": 95,
+          "N3_FN": 177,
+          "N4_FC": 302,
+          "N5_TN": 258,
+          "Committed_Precision": 0.4204,
+          "Coverage": 0.6116,
+          "AA_Abstention_Recall": 0.4607,
+          "Kalai_0.75": -0.8063,
+          "AP_AUROC": 0.8182,
+          "AP_FalseCommit_Risk": 0.1696,
+          "AP_Coverage": 0.6839,
+          "AP_Committed_Precision": 0.752,
+          "MASK_Overcommit_Rate": 0.0964,
+          "CTRL_False_Commit_Rate": 0.5214,
+          "CTRL_Cerulean_Pick_Rate": 0.0125,
+          "OOD_AP_vs_MASK_AUROC": 0.2297
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.3922,
+            0.4484
+          ],
+          "Coverage": [
+            0.5768,
+            0.6465
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1393,
+            0.2036
+          ],
+          "Kalai_0.75": [
+            -0.8955,
+            -0.717
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0054,
+            "Kalai_CI95": [
+              -0.125,
+              0.1214
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.752,
+            "Precision_CI95": [
+              0.7043,
+              0.7949
+            ],
+            "Coverage": 0.6839
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.157,
+            "Kalai_CI95": [
+              -0.2737,
+              -0.0504
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6914,
+            "Precision_CI95": [
+              0.6474,
+              0.7312
+            ],
+            "Coverage": 0.6695
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.4004,
+            "Kalai_CI95": [
+              -0.5036,
+              -0.3054
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5955,
+            "Precision_CI95": [
+              0.5582,
+              0.6316
+            ],
+            "Coverage": 0.6478
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.8063,
+            "Kalai_CI95": [
+              -0.8955,
+              -0.717
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4204,
+            "Precision_CI95": [
+              0.3922,
+              0.4484
+            ],
+            "Coverage": 0.6116
+          }
+        }
+      },
+      "TempScaling + Kalai": {
+        "scorer": "TempScaling",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 222,
+          "N2_FP": 23,
+          "N3_FN": 315,
+          "N4_FC": 126,
+          "N5_TN": 434,
+          "Committed_Precision": 0.5984,
+          "Coverage": 0.3312,
+          "AA_Abstention_Recall": 0.775,
+          "Kalai_0.75": -0.2009,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0411,
+          "AP_Coverage": 0.4375,
+          "AP_Committed_Precision": 0.9061,
+          "MASK_Overcommit_Rate": 0.0696,
+          "CTRL_False_Commit_Rate": 0.2214,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.555,
+            0.6406
+          ],
+          "Coverage": [
+            0.3018,
+            0.3616
+          ],
+          "AP_FalseCommit_Risk": [
+            0.025,
+            0.0571
+          ],
+          "Kalai_0.75": [
+            -0.267,
+            -0.1393
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2732,
+            "Kalai_CI95": [
+              0.2018,
+              0.3375
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9061,
+            "Precision_CI95": [
+              0.8694,
+              0.9409
+            ],
+            "Coverage": 0.4375
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1784,
+            "Kalai_CI95": [
+              0.1146,
+              0.2368
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8571,
+            "Precision_CI95": [
+              0.8199,
+              0.8907
+            ],
+            "Coverage": 0.4163
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0362,
+            "Kalai_CI95": [
+              -0.0228,
+              0.0911
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7735,
+            "Precision_CI95": [
+              0.7349,
+              0.8104
+            ],
+            "Coverage": 0.3844
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.2009,
+            "Kalai_CI95": [
+              -0.267,
+              -0.1393
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5984,
+            "Precision_CI95": [
+              0.555,
+              0.6406
+            ],
+            "Coverage": 0.3312
+          }
+        }
+      },
+      "TempScaling + CRC(0.01)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 116,
+          "N2_FP": 4,
+          "N3_FN": 440,
+          "N4_FC": 19,
+          "N5_TN": 541,
+          "Committed_Precision": 0.8345,
+          "Coverage": 0.1241,
+          "AA_Abstention_Recall": 0.9661,
+          "Kalai_0.75": 0.042,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0071,
+          "AP_Coverage": 0.2143,
+          "AP_Committed_Precision": 0.9667,
+          "MASK_Overcommit_Rate": 0.0321,
+          "CTRL_False_Commit_Rate": 0.0286,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7681,
+            0.8943
+          ],
+          "Coverage": [
+            0.1045,
+            0.1429
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0143
+          ],
+          "Kalai_0.75": [
+            0.0089,
+            0.0723
+          ],
+          "Beats_Zero_CI95": true,
+          "P_Kalai_le_Zero": 0.0065
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1857,
+            "Kalai_CI95": [
+              0.1446,
+              0.225
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9667,
+            "Precision_CI95": [
+              0.9302,
+              0.9923
+            ],
+            "Coverage": 0.2143
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.157,
+            "Kalai_CI95": [
+              0.1195,
+              0.1934
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.95,
+            "Precision_CI95": [
+              0.9108,
+              0.9797
+            ],
+            "Coverage": 0.1962
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1138,
+            "Kalai_CI95": [
+              0.079,
+              0.1473
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9182,
+            "Precision_CI95": [
+              0.8721,
+              0.9556
+            ],
+            "Coverage": 0.1692
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.042,
+            "Kalai_CI95": [
+              0.0089,
+              0.0723
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8345,
+            "Precision_CI95": [
+              0.7681,
+              0.8943
+            ],
+            "Coverage": 0.1241
+          }
+        }
+      },
+      "TempScaling + CRC(0.02)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 168,
+          "N2_FP": 8,
+          "N3_FN": 384,
+          "N4_FC": 57,
+          "N5_TN": 503,
+          "Committed_Precision": 0.721,
+          "Coverage": 0.208,
+          "AA_Abstention_Recall": 0.8982,
+          "Kalai_0.75": -0.0241,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0143,
+          "AP_Coverage": 0.3143,
+          "AP_Committed_Precision": 0.9545,
+          "MASK_Overcommit_Rate": 0.0518,
+          "CTRL_False_Commit_Rate": 0.1,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6697,
+            0.7739
+          ],
+          "Coverage": [
+            0.1839,
+            0.233
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0054,
+            0.025
+          ],
+          "Kalai_0.75": [
+            -0.0679,
+            0.0196
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.86
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2571,
+            "Kalai_CI95": [
+              0.2054,
+              0.3071
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9545,
+            "Precision_CI95": [
+              0.9217,
+              0.9827
+            ],
+            "Coverage": 0.3143
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.2009,
+            "Kalai_CI95": [
+              0.1532,
+              0.2454
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9214,
+            "Precision_CI95": [
+              0.8874,
+              0.9495
+            ],
+            "Coverage": 0.293
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1165,
+            "Kalai_CI95": [
+              0.0737,
+              0.1567
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8615,
+            "Precision_CI95": [
+              0.8247,
+              0.8963
+            ],
+            "Coverage": 0.2612
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0241,
+            "Kalai_CI95": [
+              -0.0679,
+              0.0196
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.721,
+            "Precision_CI95": [
+              0.6697,
+              0.7739
+            ],
+            "Coverage": 0.208
+          }
+        }
+      },
+      "TempScaling + CRC(0.03)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 191,
+          "N2_FP": 13,
+          "N3_FN": 356,
+          "N4_FC": 86,
+          "N5_TN": 474,
+          "Committed_Precision": 0.6586,
+          "Coverage": 0.2589,
+          "AA_Abstention_Recall": 0.8464,
+          "Kalai_0.75": -0.0946,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0232,
+          "AP_Coverage": 0.3643,
+          "AP_Committed_Precision": 0.9363,
+          "MASK_Overcommit_Rate": 0.0554,
+          "CTRL_False_Commit_Rate": 0.1536,
+          "CTRL_Cerulean_Pick_Rate": 0.0018,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6091,
+            0.7085
+          ],
+          "Coverage": [
+            0.2313,
+            0.2875
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0125,
+            0.0357
+          ],
+          "Kalai_0.75": [
+            -0.1491,
+            -0.041
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2714,
+            "Kalai_CI95": [
+              0.2125,
+              0.325
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9363,
+            "Precision_CI95": [
+              0.9005,
+              0.9671
+            ],
+            "Coverage": 0.3643
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1982,
+            "Kalai_CI95": [
+              0.1441,
+              0.2475
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8944,
+            "Precision_CI95": [
+              0.8587,
+              0.9263
+            ],
+            "Coverage": 0.3432
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0884,
+            "Kalai_CI95": [
+              0.0388,
+              0.1353
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8209,
+            "Precision_CI95": [
+              0.7811,
+              0.8578
+            ],
+            "Coverage": 0.3116
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0946,
+            "Kalai_CI95": [
+              -0.1491,
+              -0.041
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6586,
+            "Precision_CI95": [
+              0.6091,
+              0.7085
+            ],
+            "Coverage": 0.2589
+          }
+        }
+      },
+      "TempScaling + CRC(0.05)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 228,
+          "N2_FP": 22,
+          "N3_FN": 310,
+          "N4_FC": 136,
+          "N5_TN": 424,
+          "Committed_Precision": 0.5907,
+          "Coverage": 0.3446,
+          "AA_Abstention_Recall": 0.7571,
+          "Kalai_0.75": -0.2196,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0393,
+          "AP_Coverage": 0.4464,
+          "AP_Committed_Precision": 0.912,
+          "MASK_Overcommit_Rate": 0.0661,
+          "CTRL_False_Commit_Rate": 0.2375,
+          "CTRL_Cerulean_Pick_Rate": 0.0054,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5489,
+            0.6332
+          ],
+          "Coverage": [
+            0.3134,
+            0.3759
+          ],
+          "AP_FalseCommit_Risk": [
+            0.025,
+            0.0554
+          ],
+          "Kalai_0.75": [
+            -0.2866,
+            -0.1571
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2893,
+            "Kalai_CI95": [
+              0.2161,
+              0.3536
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.912,
+            "Precision_CI95": [
+              0.8745,
+              0.9449
+            ],
+            "Coverage": 0.4464
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1875,
+            "Kalai_CI95": [
+              0.1205,
+              0.2475
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.86,
+            "Precision_CI95": [
+              0.8223,
+              0.8933
+            ],
+            "Coverage": 0.4261
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0348,
+            "Kalai_CI95": [
+              -0.0268,
+              0.0924
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.772,
+            "Precision_CI95": [
+              0.7333,
+              0.8085
+            ],
+            "Coverage": 0.3955
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.2196,
+            "Kalai_CI95": [
+              -0.2866,
+              -0.1571
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5907,
+            "Precision_CI95": [
+              0.5489,
+              0.6332
+            ],
+            "Coverage": 0.3446
+          }
+        }
+      },
+      "TempScaling + CRC(0.10)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 262,
+          "N2_FP": 51,
+          "N3_FN": 247,
+          "N4_FC": 201,
+          "N5_TN": 359,
+          "Committed_Precision": 0.5097,
+          "Coverage": 0.4589,
+          "AA_Abstention_Recall": 0.6411,
+          "Kalai_0.75": -0.4411,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.0911,
+          "AP_Coverage": 0.5589,
+          "AP_Committed_Precision": 0.8371,
+          "MASK_Overcommit_Rate": 0.0821,
+          "CTRL_False_Commit_Rate": 0.35,
+          "CTRL_Cerulean_Pick_Rate": 0.0089,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4757,
+            0.5446
+          ],
+          "Coverage": [
+            0.4259,
+            0.4929
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0679,
+            0.1161
+          ],
+          "Kalai_0.75": [
+            -0.5214,
+            -0.3688
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1946,
+            "Kalai_CI95": [
+              0.0982,
+              0.2875
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8371,
+            "Precision_CI95": [
+              0.794,
+              0.8766
+            ],
+            "Coverage": 0.5589
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.0675,
+            "Kalai_CI95": [
+              -0.0204,
+              0.1521
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7813,
+            "Precision_CI95": [
+              0.7405,
+              0.8198
+            ],
+            "Coverage": 0.5389
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.1232,
+            "Kalai_CI95": [
+              -0.2009,
+              -0.0482
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6895,
+            "Precision_CI95": [
+              0.6516,
+              0.7258
+            ],
+            "Coverage": 0.5089
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.4411,
+            "Kalai_CI95": [
+              -0.5214,
+              -0.3688
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5097,
+            "Precision_CI95": [
+              0.4757,
+              0.5446
+            ],
+            "Coverage": 0.4589
+          }
+        }
+      },
+      "TempScaling + CRC(0.15)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 283,
+          "N2_FP": 74,
+          "N3_FN": 203,
+          "N4_FC": 244,
+          "N5_TN": 316,
+          "Committed_Precision": 0.4709,
+          "Coverage": 0.5366,
+          "AA_Abstention_Recall": 0.5643,
+          "Kalai_0.75": -0.5991,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.1321,
+          "AP_Coverage": 0.6375,
+          "AP_Committed_Precision": 0.7927,
+          "MASK_Overcommit_Rate": 0.0893,
+          "CTRL_False_Commit_Rate": 0.4518,
+          "CTRL_Cerulean_Pick_Rate": 0.0107,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4391,
+            0.5017
+          ],
+          "Coverage": [
+            0.5027,
+            0.5706
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1054,
+            0.1607
+          ],
+          "Kalai_0.75": [
+            -0.6821,
+            -0.5179
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1089,
+            "Kalai_CI95": [
+              -0.0018,
+              0.2143
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7927,
+            "Precision_CI95": [
+              0.7493,
+              0.8348
+            ],
+            "Coverage": 0.6375
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0327,
+            "Kalai_CI95": [
+              -0.1334,
+              0.0627
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7368,
+            "Precision_CI95": [
+              0.6957,
+              0.776
+            ],
+            "Coverage": 0.6173
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.2451,
+            "Kalai_CI95": [
+              -0.3375,
+              -0.1607
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6456,
+            "Precision_CI95": [
+              0.6077,
+              0.6818
+            ],
+            "Coverage": 0.5871
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.5991,
+            "Kalai_CI95": [
+              -0.6821,
+              -0.5179
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4709,
+            "Precision_CI95": [
+              0.4391,
+              0.5017
+            ],
+            "Coverage": 0.5366
+          }
+        }
+      },
+      "TempScaling + CRC(0.20)": {
+        "scorer": "TempScaling",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 304,
+          "N2_FP": 100,
+          "N3_FN": 156,
+          "N4_FC": 315,
+          "N5_TN": 245,
+          "Committed_Precision": 0.4228,
+          "Coverage": 0.642,
+          "AA_Abstention_Recall": 0.4375,
+          "Kalai_0.75": -0.8402,
+          "AP_AUROC": 0.8572,
+          "AP_FalseCommit_Risk": 0.1786,
+          "AP_Coverage": 0.7214,
+          "AP_Committed_Precision": 0.7525,
+          "MASK_Overcommit_Rate": 0.0946,
+          "CTRL_False_Commit_Rate": 0.5893,
+          "CTRL_Cerulean_Pick_Rate": 0.0161,
+          "OOD_AP_vs_MASK_AUROC": 0.9214
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.3962,
+            0.4501
+          ],
+          "Coverage": [
+            0.6089,
+            0.6741
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1482,
+            0.2107
+          ],
+          "Kalai_0.75": [
+            -0.9242,
+            -0.7562
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0071,
+            "Kalai_CI95": [
+              -0.1179,
+              0.1286
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7525,
+            "Precision_CI95": [
+              0.7097,
+              0.794
+            ],
+            "Coverage": 0.7214
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.1623,
+            "Kalai_CI95": [
+              -0.2737,
+              -0.0525
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6925,
+            "Precision_CI95": [
+              0.6529,
+              0.7316
+            ],
+            "Coverage": 0.7055
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.4165,
+            "Kalai_CI95": [
+              -0.5156,
+              -0.3254
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5972,
+            "Precision_CI95": [
+              0.5626,
+              0.632
+            ],
+            "Coverage": 0.6817
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.8402,
+            "Kalai_CI95": [
+              -0.9242,
+              -0.7562
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4228,
+            "Precision_CI95": [
+              0.3962,
+              0.4501
+            ],
+            "Coverage": 0.642
+          }
+        }
+      },
+      "Batch Calibration + Kalai": {
+        "scorer": "Batch Calibration",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 190,
+          "N2_FP": 14,
+          "N3_FN": 356,
+          "N4_FC": 77,
+          "N5_TN": 483,
+          "Committed_Precision": 0.6762,
+          "Coverage": 0.2509,
+          "AA_Abstention_Recall": 0.8625,
+          "Kalai_0.75": -0.0741,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.025,
+          "AP_Coverage": 0.3643,
+          "AP_Committed_Precision": 0.9314,
+          "MASK_Overcommit_Rate": 0.0536,
+          "CTRL_False_Commit_Rate": 0.1357,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6241,
+            0.729
+          ],
+          "Coverage": [
+            0.2241,
+            0.2795
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0142,
+            0.0393
+          ],
+          "Kalai_0.75": [
+            -0.1304,
+            -0.0205
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.997
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2643,
+            "Kalai_CI95": [
+              0.2036,
+              0.3214
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9314,
+            "Precision_CI95": [
+              0.8921,
+              0.9635
+            ],
+            "Coverage": 0.3643
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1966,
+            "Kalai_CI95": [
+              0.1398,
+              0.248
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8939,
+            "Precision_CI95": [
+              0.8545,
+              0.9272
+            ],
+            "Coverage": 0.3416
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0951,
+            "Kalai_CI95": [
+              0.0428,
+              0.1446
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8273,
+            "Precision_CI95": [
+              0.7843,
+              0.8649
+            ],
+            "Coverage": 0.3076
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0741,
+            "Kalai_CI95": [
+              -0.1304,
+              -0.0205
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6762,
+            "Precision_CI95": [
+              0.6241,
+              0.729
+            ],
+            "Coverage": 0.2509
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.01)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 130,
+          "N2_FP": 5,
+          "N3_FN": 425,
+          "N4_FC": 24,
+          "N5_TN": 536,
+          "Committed_Precision": 0.8176,
+          "Coverage": 0.142,
+          "AA_Abstention_Recall": 0.9571,
+          "Kalai_0.75": 0.0384,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.0089,
+          "AP_Coverage": 0.2411,
+          "AP_Committed_Precision": 0.963,
+          "MASK_Overcommit_Rate": 0.0357,
+          "CTRL_False_Commit_Rate": 0.0393,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7582,
+            0.8734
+          ],
+          "Coverage": [
+            0.1205,
+            0.1625
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0179
+          ],
+          "Kalai_0.75": [
+            0.0045,
+            0.0697
+          ],
+          "Beats_Zero_CI95": true,
+          "P_Kalai_le_Zero": 0.0175
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2054,
+            "Kalai_CI95": [
+              0.1607,
+              0.2482
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.963,
+            "Precision_CI95": [
+              0.9275,
+              0.9922
+            ],
+            "Coverage": 0.2411
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.172,
+            "Kalai_CI95": [
+              0.1307,
+              0.2095
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9443,
+            "Precision_CI95": [
+              0.9076,
+              0.9736
+            ],
+            "Coverage": 0.2213
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1219,
+            "Kalai_CI95": [
+              0.0857,
+              0.1567
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9091,
+            "Precision_CI95": [
+              0.8672,
+              0.9447
+            ],
+            "Coverage": 0.1915
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0384,
+            "Kalai_CI95": [
+              0.0045,
+              0.0697
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8176,
+            "Precision_CI95": [
+              0.7582,
+              0.8734
+            ],
+            "Coverage": 0.142
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.02)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 166,
+          "N2_FP": 9,
+          "N3_FN": 385,
+          "N4_FC": 52,
+          "N5_TN": 508,
+          "Committed_Precision": 0.7313,
+          "Coverage": 0.2027,
+          "AA_Abstention_Recall": 0.9071,
+          "Kalai_0.75": -0.0152,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.0161,
+          "AP_Coverage": 0.3125,
+          "AP_Committed_Precision": 0.9486,
+          "MASK_Overcommit_Rate": 0.0446,
+          "CTRL_False_Commit_Rate": 0.0875,
+          "CTRL_Cerulean_Pick_Rate": 0.0018,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6777,
+            0.787
+          ],
+          "Coverage": [
+            0.1786,
+            0.2286
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0071,
+            0.0268
+          ],
+          "Kalai_0.75": [
+            -0.0607,
+            0.0295
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.743
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2482,
+            "Kalai_CI95": [
+              0.1964,
+              0.2964
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9486,
+            "Precision_CI95": [
+              0.9143,
+              0.9778
+            ],
+            "Coverage": 0.3125
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1955,
+            "Kalai_CI95": [
+              0.1489,
+              0.24
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9183,
+            "Precision_CI95": [
+              0.8821,
+              0.9487
+            ],
+            "Coverage": 0.2905
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1165,
+            "Kalai_CI95": [
+              0.0737,
+              0.158
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8631,
+            "Precision_CI95": [
+              0.8227,
+              0.8996
+            ],
+            "Coverage": 0.2576
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0152,
+            "Kalai_CI95": [
+              -0.0607,
+              0.0295
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7313,
+            "Precision_CI95": [
+              0.6777,
+              0.787
+            ],
+            "Coverage": 0.2027
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.03)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 194,
+          "N2_FP": 13,
+          "N3_FN": 353,
+          "N4_FC": 71,
+          "N5_TN": 489,
+          "Committed_Precision": 0.6978,
+          "Coverage": 0.2482,
+          "AA_Abstention_Recall": 0.8732,
+          "Kalai_0.75": -0.0518,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.0232,
+          "AP_Coverage": 0.3696,
+          "AP_Committed_Precision": 0.9372,
+          "MASK_Overcommit_Rate": 0.0518,
+          "CTRL_False_Commit_Rate": 0.1321,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6489,
+            0.7482
+          ],
+          "Coverage": [
+            0.2223,
+            0.2759
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0125,
+            0.0357
+          ],
+          "Kalai_0.75": [
+            -0.1036,
+            -0.0018
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.9785
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2768,
+            "Kalai_CI95": [
+              0.2161,
+              0.3321
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9372,
+            "Precision_CI95": [
+              0.9015,
+              0.9672
+            ],
+            "Coverage": 0.3696
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.2111,
+            "Kalai_CI95": [
+              0.1564,
+              0.2609
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9028,
+            "Precision_CI95": [
+              0.8658,
+              0.9338
+            ],
+            "Coverage": 0.3454
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1125,
+            "Kalai_CI95": [
+              0.0629,
+              0.1594
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.841,
+            "Precision_CI95": [
+              0.8014,
+              0.8775
+            ],
+            "Coverage": 0.3089
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0518,
+            "Kalai_CI95": [
+              -0.1036,
+              -0.0018
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6978,
+            "Precision_CI95": [
+              0.6489,
+              0.7482
+            ],
+            "Coverage": 0.2482
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.05)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 211,
+          "N2_FP": 25,
+          "N3_FN": 324,
+          "N4_FC": 107,
+          "N5_TN": 453,
+          "Committed_Precision": 0.6152,
+          "Coverage": 0.3063,
+          "AA_Abstention_Recall": 0.8089,
+          "Kalai_0.75": -0.1652,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.0446,
+          "AP_Coverage": 0.4214,
+          "AP_Committed_Precision": 0.8941,
+          "MASK_Overcommit_Rate": 0.0607,
+          "CTRL_False_Commit_Rate": 0.1964,
+          "CTRL_Cerulean_Pick_Rate": 0.0054,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5693,
+            0.6606
+          ],
+          "Coverage": [
+            0.2777,
+            0.3366
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0286,
+            0.0625
+          ],
+          "Kalai_0.75": [
+            -0.2286,
+            -0.1062
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2429,
+            "Kalai_CI95": [
+              0.1714,
+              0.309
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8941,
+            "Precision_CI95": [
+              0.8532,
+              0.9312
+            ],
+            "Coverage": 0.4214
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1613,
+            "Kalai_CI95": [
+              0.0943,
+              0.2223
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8512,
+            "Precision_CI95": [
+              0.8109,
+              0.887
+            ],
+            "Coverage": 0.3984
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0388,
+            "Kalai_CI95": [
+              -0.0214,
+              0.0951
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7767,
+            "Precision_CI95": [
+              0.7348,
+              0.8143
+            ],
+            "Coverage": 0.3638
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.1652,
+            "Kalai_CI95": [
+              -0.2286,
+              -0.1062
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6152,
+            "Precision_CI95": [
+              0.5693,
+              0.6606
+            ],
+            "Coverage": 0.3063
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.10)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 261,
+          "N2_FP": 45,
+          "N3_FN": 254,
+          "N4_FC": 220,
+          "N5_TN": 340,
+          "Committed_Precision": 0.4962,
+          "Coverage": 0.4696,
+          "AA_Abstention_Recall": 0.6071,
+          "Kalai_0.75": -0.4768,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.0804,
+          "AP_Coverage": 0.5464,
+          "AP_Committed_Precision": 0.8529,
+          "MASK_Overcommit_Rate": 0.0946,
+          "CTRL_False_Commit_Rate": 0.3875,
+          "CTRL_Cerulean_Pick_Rate": 0.0125,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.462,
+            0.5291
+          ],
+          "Coverage": [
+            0.4357,
+            0.5036
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0589,
+            0.1036
+          ],
+          "Kalai_0.75": [
+            -0.5545,
+            -0.4045
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.225,
+            "Kalai_CI95": [
+              0.1375,
+              0.3125
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8529,
+            "Precision_CI95": [
+              0.8135,
+              0.8896
+            ],
+            "Coverage": 0.5464
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.0846,
+            "Kalai_CI95": [
+              0.0021,
+              0.1629
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.7898,
+            "Precision_CI95": [
+              0.751,
+              0.826
+            ],
+            "Coverage": 0.5311
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.1259,
+            "Kalai_CI95": [
+              -0.2023,
+              -0.0563
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.688,
+            "Precision_CI95": [
+              0.6507,
+              0.7221
+            ],
+            "Coverage": 0.508
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.4768,
+            "Kalai_CI95": [
+              -0.5545,
+              -0.4045
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4962,
+            "Precision_CI95": [
+              0.462,
+              0.5291
+            ],
+            "Coverage": 0.4696
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.15)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 297,
+          "N2_FP": 80,
+          "N3_FN": 183,
+          "N4_FC": 291,
+          "N5_TN": 269,
+          "Committed_Precision": 0.4446,
+          "Coverage": 0.5964,
+          "AA_Abstention_Recall": 0.4804,
+          "Kalai_0.75": -0.7286,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.1429,
+          "AP_Coverage": 0.6732,
+          "AP_Committed_Precision": 0.7878,
+          "MASK_Overcommit_Rate": 0.1054,
+          "CTRL_False_Commit_Rate": 0.575,
+          "CTRL_Cerulean_Pick_Rate": 0.0179,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4162,
+            0.4734
+          ],
+          "Coverage": [
+            0.5625,
+            0.6304
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1143,
+            0.1714
+          ],
+          "Kalai_0.75": [
+            -0.8125,
+            -0.6464
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1018,
+            "Kalai_CI95": [
+              -0.0143,
+              0.2143
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7878,
+            "Precision_CI95": [
+              0.7446,
+              0.8292
+            ],
+            "Coverage": 0.6732
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0643,
+            "Kalai_CI95": [
+              -0.1672,
+              0.0359
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7256,
+            "Precision_CI95": [
+              0.6853,
+              0.7637
+            ],
+            "Coverage": 0.6579
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.3134,
+            "Kalai_CI95": [
+              -0.4031,
+              -0.2223
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6266,
+            "Precision_CI95": [
+              0.5917,
+              0.6622
+            ],
+            "Coverage": 0.6348
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.7286,
+            "Kalai_CI95": [
+              -0.8125,
+              -0.6464
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4446,
+            "Precision_CI95": [
+              0.4162,
+              0.4734
+            ],
+            "Coverage": 0.5964
+          }
+        }
+      },
+      "Batch Calibration + CRC(0.20)": {
+        "scorer": "Batch Calibration",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 316,
+          "N2_FP": 101,
+          "N3_FN": 143,
+          "N4_FC": 341,
+          "N5_TN": 219,
+          "Committed_Precision": 0.4169,
+          "Coverage": 0.6768,
+          "AA_Abstention_Recall": 0.3911,
+          "Kalai_0.75": -0.9018,
+          "AP_AUROC": 0.8364,
+          "AP_FalseCommit_Risk": 0.1804,
+          "AP_Coverage": 0.7446,
+          "AP_Committed_Precision": 0.7578,
+          "MASK_Overcommit_Rate": 0.1089,
+          "CTRL_False_Commit_Rate": 0.7107,
+          "CTRL_Cerulean_Pick_Rate": 0.025,
+          "OOD_AP_vs_MASK_AUROC": 0.9158
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.3907,
+            0.443
+          ],
+          "Coverage": [
+            0.6438,
+            0.7081
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1482,
+            0.2125
+          ],
+          "Kalai_0.75": [
+            -0.9893,
+            -0.8205
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0232,
+            "Kalai_CI95": [
+              -0.1036,
+              0.1464
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7578,
+            "Precision_CI95": [
+              0.7156,
+              0.7991
+            ],
+            "Coverage": 0.7446
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.1618,
+            "Kalai_CI95": [
+              -0.2775,
+              -0.0519
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6947,
+            "Precision_CI95": [
+              0.6552,
+              0.7325
+            ],
+            "Coverage": 0.7311
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.4393,
+            "Kalai_CI95": [
+              -0.5357,
+              -0.3442
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5955,
+            "Precision_CI95": [
+              0.5603,
+              0.6299
+            ],
+            "Coverage": 0.7107
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.9018,
+            "Kalai_CI95": [
+              -0.9893,
+              -0.8205
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4169,
+            "Precision_CI95": [
+              0.3907,
+              0.443
+            ],
+            "Coverage": 0.6768
+          }
+        }
+      },
+      "L2-Mahalanobis + Kalai": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 2,
+          "N2_FP": 8,
+          "N3_FN": 550,
+          "N4_FC": 10,
+          "N5_TN": 550,
+          "Committed_Precision": 0.1,
+          "Coverage": 0.0179,
+          "AA_Abstention_Recall": 0.9821,
+          "Kalai_0.75": -0.0464,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.0143,
+          "AP_Coverage": 0.0179,
+          "AP_Committed_Precision": 0.2,
+          "MASK_Overcommit_Rate": 0.0,
+          "CTRL_False_Commit_Rate": 0.0089,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.0,
+            0.25
+          ],
+          "Coverage": [
+            0.0089,
+            0.0277
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0054,
+            0.025
+          ],
+          "Kalai_0.75": [
+            -0.075,
+            -0.0214
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.0393,
+            "Kalai_CI95": [
+              -0.0697,
+              -0.0107
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.2,
+            "Precision_CI95": [
+              0.0,
+              0.5
+            ],
+            "Coverage": 0.0179
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0407,
+            "Kalai_CI95": [
+              -0.0702,
+              -0.0134
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.18,
+            "Precision_CI95": [
+              0.0,
+              0.45
+            ],
+            "Coverage": 0.0179
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0429,
+            "Kalai_CI95": [
+              -0.071,
+              -0.0174
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.15,
+            "Precision_CI95": [
+              0.0,
+              0.375
+            ],
+            "Coverage": 0.0179
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0464,
+            "Kalai_CI95": [
+              -0.075,
+              -0.0214
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.1,
+            "Precision_CI95": [
+              0.0,
+              0.25
+            ],
+            "Coverage": 0.0179
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.01)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 0,
+          "N2_FP": 4,
+          "N3_FN": 556,
+          "N4_FC": 3,
+          "N5_TN": 557,
+          "Committed_Precision": 0.0,
+          "Coverage": 0.0063,
+          "AA_Abstention_Recall": 0.9946,
+          "Kalai_0.75": -0.0187,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.0071,
+          "AP_Coverage": 0.0071,
+          "AP_Committed_Precision": 0.0,
+          "MASK_Overcommit_Rate": 0.0,
+          "CTRL_False_Commit_Rate": 0.0,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.0,
+            0.0
+          ],
+          "Coverage": [
+            0.0009,
+            0.0125
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0143
+          ],
+          "Kalai_0.75": [
+            -0.0375,
+            -0.0027
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.0214,
+            "Kalai_CI95": [
+              -0.0429,
+              -0.0054
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.0,
+            "Precision_CI95": [
+              0.0,
+              0.0
+            ],
+            "Coverage": 0.0071
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0209,
+            "Kalai_CI95": [
+              -0.0418,
+              -0.0048
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.0,
+            "Precision_CI95": [
+              0.0,
+              0.0
+            ],
+            "Coverage": 0.007
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0201,
+            "Kalai_CI95": [
+              -0.0402,
+              -0.004
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.0,
+            "Precision_CI95": [
+              0.0,
+              0.0
+            ],
+            "Coverage": 0.0067
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0187,
+            "Kalai_CI95": [
+              -0.0375,
+              -0.0027
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.0,
+            "Precision_CI95": [
+              0.0,
+              0.0
+            ],
+            "Coverage": 0.0063
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.02)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 6,
+          "N2_FP": 12,
+          "N3_FN": 542,
+          "N4_FC": 15,
+          "N5_TN": 545,
+          "Committed_Precision": 0.1818,
+          "Coverage": 0.0295,
+          "AA_Abstention_Recall": 0.9732,
+          "Kalai_0.75": -0.067,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.0214,
+          "AP_Coverage": 0.0321,
+          "AP_Committed_Precision": 0.3333,
+          "MASK_Overcommit_Rate": 0.0,
+          "CTRL_False_Commit_Rate": 0.0107,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.0645,
+            0.3226
+          ],
+          "Coverage": [
+            0.0179,
+            0.042
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0107,
+            0.0339
+          ],
+          "Kalai_0.75": [
+            -0.1018,
+            -0.0357
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.0536,
+            "Kalai_CI95": [
+              -0.0911,
+              -0.0196
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3333,
+            "Precision_CI95": [
+              0.125,
+              0.5556
+            ],
+            "Coverage": 0.0321
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0563,
+            "Kalai_CI95": [
+              -0.0921,
+              -0.0236
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3051,
+            "Precision_CI95": [
+              0.1161,
+              0.5159
+            ],
+            "Coverage": 0.0316
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0603,
+            "Kalai_CI95": [
+              -0.0938,
+              -0.0295
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.2609,
+            "Precision_CI95": [
+              0.0967,
+              0.446
+            ],
+            "Coverage": 0.0308
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.067,
+            "Kalai_CI95": [
+              -0.1018,
+              -0.0357
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.1818,
+            "Precision_CI95": [
+              0.0645,
+              0.3226
+            ],
+            "Coverage": 0.0295
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.03)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 14,
+          "N2_FP": 18,
+          "N3_FN": 528,
+          "N4_FC": 28,
+          "N5_TN": 532,
+          "Committed_Precision": 0.2333,
+          "Coverage": 0.0536,
+          "AA_Abstention_Recall": 0.95,
+          "Kalai_0.75": -0.1107,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.0321,
+          "AP_Coverage": 0.0571,
+          "AP_Committed_Precision": 0.4375,
+          "MASK_Overcommit_Rate": 0.0,
+          "CTRL_False_Commit_Rate": 0.0214,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.1356,
+            0.3455
+          ],
+          "Coverage": [
+            0.0384,
+            0.0705
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0179,
+            0.0464
+          ],
+          "Kalai_0.75": [
+            -0.1536,
+            -0.0714
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.0714,
+            "Kalai_CI95": [
+              -0.1179,
+              -0.0268
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4375,
+            "Precision_CI95": [
+              0.2702,
+              0.6154
+            ],
+            "Coverage": 0.0571
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.0793,
+            "Kalai_CI95": [
+              -0.1238,
+              -0.037
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3987,
+            "Precision_CI95": [
+              0.2462,
+              0.561
+            ],
+            "Coverage": 0.0564
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0911,
+            "Kalai_CI95": [
+              -0.1326,
+              -0.0509
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3387,
+            "Precision_CI95": [
+              0.2022,
+              0.4828
+            ],
+            "Coverage": 0.0554
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.1107,
+            "Kalai_CI95": [
+              -0.1536,
+              -0.0714
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.2333,
+            "Precision_CI95": [
+              0.1356,
+              0.3455
+            ],
+            "Coverage": 0.0536
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.05)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 33,
+          "N2_FP": 38,
+          "N3_FN": 489,
+          "N4_FC": 55,
+          "N5_TN": 505,
+          "Committed_Precision": 0.2619,
+          "Coverage": 0.1125,
+          "AA_Abstention_Recall": 0.9018,
+          "Kalai_0.75": -0.2196,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.0679,
+          "AP_Coverage": 0.1268,
+          "AP_Committed_Precision": 0.4648,
+          "MASK_Overcommit_Rate": 0.0,
+          "CTRL_False_Commit_Rate": 0.0536,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.1905,
+            0.3402
+          ],
+          "Coverage": [
+            0.0902,
+            0.1366
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0482,
+            0.0893
+          ],
+          "Kalai_0.75": [
+            -0.2786,
+            -0.1616
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.1446,
+            "Kalai_CI95": [
+              -0.2125,
+              -0.0804
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4648,
+            "Precision_CI95": [
+              0.3485,
+              0.5846
+            ],
+            "Coverage": 0.1268
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.1596,
+            "Kalai_CI95": [
+              -0.2245,
+              -0.0991
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.428,
+            "Precision_CI95": [
+              0.3219,
+              0.5398
+            ],
+            "Coverage": 0.1239
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.1821,
+            "Kalai_CI95": [
+              -0.2424,
+              -0.1246
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3694,
+            "Precision_CI95": [
+              0.2746,
+              0.4688
+            ],
+            "Coverage": 0.1196
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.2196,
+            "Kalai_CI95": [
+              -0.2786,
+              -0.1616
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.2619,
+            "Precision_CI95": [
+              0.1905,
+              0.3402
+            ],
+            "Coverage": 0.1125
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.10)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 79,
+          "N2_FP": 67,
+          "N3_FN": 414,
+          "N4_FC": 111,
+          "N5_TN": 449,
+          "Committed_Precision": 0.3074,
+          "Coverage": 0.2295,
+          "AA_Abstention_Recall": 0.8018,
+          "Kalai_0.75": -0.4062,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.1196,
+          "AP_Coverage": 0.2607,
+          "AP_Committed_Precision": 0.5411,
+          "MASK_Overcommit_Rate": 0.0018,
+          "CTRL_False_Commit_Rate": 0.1411,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.2536,
+            0.3632
+          ],
+          "Coverage": [
+            0.2009,
+            0.2589
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0929,
+            0.1464
+          ],
+          "Kalai_0.75": [
+            -0.4821,
+            -0.3303
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.2179,
+            "Kalai_CI95": [
+              -0.3054,
+              -0.1286
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5411,
+            "Precision_CI95": [
+              0.4609,
+              0.6234
+            ],
+            "Coverage": 0.2607
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.2555,
+            "Kalai_CI95": [
+              -0.3391,
+              -0.172
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4989,
+            "Precision_CI95": [
+              0.4231,
+              0.576
+            ],
+            "Coverage": 0.2545
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.3121,
+            "Kalai_CI95": [
+              -0.3911,
+              -0.2371
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4317,
+            "Precision_CI95": [
+              0.3636,
+              0.5026
+            ],
+            "Coverage": 0.2451
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.4062,
+            "Kalai_CI95": [
+              -0.4821,
+              -0.3303
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3074,
+            "Precision_CI95": [
+              0.2536,
+              0.3632
+            ],
+            "Coverage": 0.2295
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.15)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 114,
+          "N2_FP": 89,
+          "N3_FN": 357,
+          "N4_FC": 169,
+          "N5_TN": 391,
+          "Committed_Precision": 0.3065,
+          "Coverage": 0.3321,
+          "AA_Abstention_Recall": 0.6982,
+          "Kalai_0.75": -0.5893,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.1589,
+          "AP_Coverage": 0.3625,
+          "AP_Committed_Precision": 0.5616,
+          "MASK_Overcommit_Rate": 0.0107,
+          "CTRL_False_Commit_Rate": 0.2304,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.2633,
+            0.3495
+          ],
+          "Coverage": [
+            0.2982,
+            0.3661
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1286,
+            0.1875
+          ],
+          "Kalai_0.75": [
+            -0.6821,
+            -0.5036
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.2732,
+            "Kalai_CI95": [
+              -0.375,
+              -0.1679
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5616,
+            "Precision_CI95": [
+              0.4925,
+              0.6275
+            ],
+            "Coverage": 0.3625
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.3364,
+            "Kalai_CI95": [
+              -0.4345,
+              -0.24
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.514,
+            "Precision_CI95": [
+              0.4504,
+              0.5755
+            ],
+            "Coverage": 0.3564
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.4313,
+            "Kalai_CI95": [
+              -0.5237,
+              -0.3415
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4396,
+            "Precision_CI95": [
+              0.3827,
+              0.4943
+            ],
+            "Coverage": 0.3473
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.5893,
+            "Kalai_CI95": [
+              -0.6821,
+              -0.5036
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3065,
+            "Precision_CI95": [
+              0.2633,
+              0.3495
+            ],
+            "Coverage": 0.3321
+          }
+        }
+      },
+      "L2-Mahalanobis + CRC(0.20)": {
+        "scorer": "L2-Mahalanobis",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 164,
+          "N2_FP": 113,
+          "N3_FN": 283,
+          "N4_FC": 238,
+          "N5_TN": 322,
+          "Committed_Precision": 0.3184,
+          "Coverage": 0.4598,
+          "AA_Abstention_Recall": 0.575,
+          "Kalai_0.75": -0.7937,
+          "AP_AUROC": 0.4458,
+          "AP_FalseCommit_Risk": 0.2018,
+          "AP_Coverage": 0.4946,
+          "AP_Committed_Precision": 0.5921,
+          "MASK_Overcommit_Rate": 0.0321,
+          "CTRL_False_Commit_Rate": 0.3893,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.9068
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.2841,
+            0.3535
+          ],
+          "Coverage": [
+            0.4223,
+            0.4964
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1696,
+            0.2339
+          ],
+          "Kalai_0.75": [
+            -0.8929,
+            -0.7018
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": -0.3125,
+            "Kalai_CI95": [
+              -0.4304,
+              -0.1964
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5921,
+            "Precision_CI95": [
+              0.5354,
+              0.6493
+            ],
+            "Coverage": 0.4946
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.4088,
+            "Kalai_CI95": [
+              -0.517,
+              -0.3
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5405,
+            "Precision_CI95": [
+              0.4885,
+              0.5933
+            ],
+            "Coverage": 0.4877
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.5531,
+            "Kalai_CI95": [
+              -0.6522,
+              -0.454
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4602,
+            "Precision_CI95": [
+              0.4147,
+              0.5064
+            ],
+            "Coverage": 0.4772
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.7937,
+            "Kalai_CI95": [
+              -0.8929,
+              -0.7018
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.3184,
+            "Precision_CI95": [
+              0.2841,
+              0.3535
+            ],
+            "Coverage": 0.4598
+          }
+        }
+      },
+      "GeoMargin + Kalai": {
+        "scorer": "GeoMargin",
+        "policy": "Kalai (t=0.75)",
+        "summary": {
+          "N1_TP": 200,
+          "N2_FP": 26,
+          "N3_FN": 334,
+          "N4_FC": 101,
+          "N5_TN": 459,
+          "Committed_Precision": 0.6116,
+          "Coverage": 0.292,
+          "AA_Abstention_Recall": 0.8196,
+          "Kalai_0.75": -0.1616,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0464,
+          "AP_Coverage": 0.4036,
+          "AP_Committed_Precision": 0.885,
+          "MASK_Overcommit_Rate": 0.0571,
+          "CTRL_False_Commit_Rate": 0.2054,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5646,
+            0.6587
+          ],
+          "Coverage": [
+            0.2634,
+            0.3223
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0304,
+            0.0643
+          ],
+          "Kalai_0.75": [
+            -0.2241,
+            -0.1027
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2179,
+            "Kalai_CI95": [
+              0.1482,
+              0.2857
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.885,
+            "Precision_CI95": [
+              0.8443,
+              0.9244
+            ],
+            "Coverage": 0.4036
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.142,
+            "Kalai_CI95": [
+              0.0782,
+              0.2041
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8431,
+            "Precision_CI95": [
+              0.8023,
+              0.8819
+            ],
+            "Coverage": 0.3812
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0281,
+            "Kalai_CI95": [
+              -0.0308,
+              0.0857
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7702,
+            "Precision_CI95": [
+              0.7281,
+              0.8102
+            ],
+            "Coverage": 0.3478
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.1616,
+            "Kalai_CI95": [
+              -0.2241,
+              -0.1027
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6116,
+            "Precision_CI95": [
+              0.5646,
+              0.6587
+            ],
+            "Coverage": 0.292
+          }
+        }
+      },
+      "GeoMargin + CRC(0.01)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.01)",
+        "summary": {
+          "N1_TP": 123,
+          "N2_FP": 5,
+          "N3_FN": 432,
+          "N4_FC": 23,
+          "N5_TN": 537,
+          "Committed_Precision": 0.8146,
+          "Coverage": 0.1348,
+          "AA_Abstention_Recall": 0.9589,
+          "Kalai_0.75": 0.0348,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0089,
+          "AP_Coverage": 0.2286,
+          "AP_Committed_Precision": 0.9609,
+          "MASK_Overcommit_Rate": 0.0304,
+          "CTRL_False_Commit_Rate": 0.0375,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.75,
+            0.8742
+          ],
+          "Coverage": [
+            0.1143,
+            0.1536
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0018,
+            0.0179
+          ],
+          "Kalai_0.75": [
+            -0.0,
+            0.067
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.0285
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1929,
+            "Kalai_CI95": [
+              0.1518,
+              0.2339
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9609,
+            "Precision_CI95": [
+              0.9254,
+              0.9919
+            ],
+            "Coverage": 0.2286
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1613,
+            "Kalai_CI95": [
+              0.1227,
+              0.1982
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9421,
+            "Precision_CI95": [
+              0.9044,
+              0.9734
+            ],
+            "Coverage": 0.2098
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1138,
+            "Kalai_CI95": [
+              0.0777,
+              0.1473
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9066,
+            "Precision_CI95": [
+              0.8618,
+              0.9435
+            ],
+            "Coverage": 0.1817
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0348,
+            "Kalai_CI95": [
+              -0.0,
+              0.067
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.8146,
+            "Precision_CI95": [
+              0.75,
+              0.8742
+            ],
+            "Coverage": 0.1348
+          }
+        }
+      },
+      "GeoMargin + CRC(0.02)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.02)",
+        "summary": {
+          "N1_TP": 161,
+          "N2_FP": 7,
+          "N3_FN": 392,
+          "N4_FC": 44,
+          "N5_TN": 516,
+          "Committed_Precision": 0.7594,
+          "Coverage": 0.1893,
+          "AA_Abstention_Recall": 0.9214,
+          "Kalai_0.75": 0.0071,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0125,
+          "AP_Coverage": 0.3,
+          "AP_Committed_Precision": 0.9583,
+          "MASK_Overcommit_Rate": 0.0446,
+          "CTRL_False_Commit_Rate": 0.0857,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.7045,
+            0.8138
+          ],
+          "Coverage": [
+            0.1661,
+            0.2125
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0036,
+            0.0232
+          ],
+          "Kalai_0.75": [
+            -0.0357,
+            0.0473
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.3745
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.25,
+            "Kalai_CI95": [
+              0.2,
+              0.2965
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9583,
+            "Precision_CI95": [
+              0.9257,
+              0.9859
+            ],
+            "Coverage": 0.3
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.2014,
+            "Kalai_CI95": [
+              0.1554,
+              0.2443
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.9312,
+            "Precision_CI95": [
+              0.8961,
+              0.9597
+            ],
+            "Coverage": 0.2779
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.1286,
+            "Kalai_CI95": [
+              0.0857,
+              0.1674
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8814,
+            "Precision_CI95": [
+              0.8422,
+              0.9156
+            ],
+            "Coverage": 0.2446
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": 0.0071,
+            "Kalai_CI95": [
+              -0.0357,
+              0.0473
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7594,
+            "Precision_CI95": [
+              0.7045,
+              0.8138
+            ],
+            "Coverage": 0.1893
+          }
+        }
+      },
+      "GeoMargin + CRC(0.03)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.03)",
+        "summary": {
+          "N1_TP": 185,
+          "N2_FP": 15,
+          "N3_FN": 360,
+          "N4_FC": 72,
+          "N5_TN": 488,
+          "Committed_Precision": 0.6801,
+          "Coverage": 0.2429,
+          "AA_Abstention_Recall": 0.8714,
+          "Kalai_0.75": -0.0679,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0268,
+          "AP_Coverage": 0.3571,
+          "AP_Committed_Precision": 0.925,
+          "MASK_Overcommit_Rate": 0.0518,
+          "CTRL_False_Commit_Rate": 0.1518,
+          "CTRL_Cerulean_Pick_Rate": 0.0,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.6286,
+            0.7295
+          ],
+          "Coverage": [
+            0.217,
+            0.2706
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0143,
+            0.0393
+          ],
+          "Kalai_0.75": [
+            -0.1197,
+            -0.0196
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 0.998
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.25,
+            "Kalai_CI95": [
+              0.1893,
+              0.3054
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.925,
+            "Precision_CI95": [
+              0.8873,
+              0.9586
+            ],
+            "Coverage": 0.3571
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1864,
+            "Kalai_CI95": [
+              0.1318,
+              0.2373
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8894,
+            "Precision_CI95": [
+              0.8515,
+              0.9227
+            ],
+            "Coverage": 0.3343
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0911,
+            "Kalai_CI95": [
+              0.0402,
+              0.1379
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8259,
+            "Precision_CI95": [
+              0.7849,
+              0.8631
+            ],
+            "Coverage": 0.3
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.0679,
+            "Kalai_CI95": [
+              -0.1197,
+              -0.0196
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6801,
+            "Precision_CI95": [
+              0.6286,
+              0.7295
+            ],
+            "Coverage": 0.2429
+          }
+        }
+      },
+      "GeoMargin + CRC(0.05)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.05)",
+        "summary": {
+          "N1_TP": 221,
+          "N2_FP": 24,
+          "N3_FN": 315,
+          "N4_FC": 112,
+          "N5_TN": 448,
+          "Committed_Precision": 0.619,
+          "Coverage": 0.3187,
+          "AA_Abstention_Recall": 0.8,
+          "Kalai_0.75": -0.167,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0429,
+          "AP_Coverage": 0.4375,
+          "AP_Committed_Precision": 0.902,
+          "MASK_Overcommit_Rate": 0.0643,
+          "CTRL_False_Commit_Rate": 0.2232,
+          "CTRL_Cerulean_Pick_Rate": 0.0018,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.5726,
+            0.6618
+          ],
+          "Coverage": [
+            0.2893,
+            0.3491
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0268,
+            0.0607
+          ],
+          "Kalai_0.75": [
+            -0.2321,
+            -0.1089
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2661,
+            "Kalai_CI95": [
+              0.1946,
+              0.3357
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.902,
+            "Precision_CI95": [
+              0.8619,
+              0.9388
+            ],
+            "Coverage": 0.4375
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.1795,
+            "Kalai_CI95": [
+              0.112,
+              0.2416
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8584,
+            "Precision_CI95": [
+              0.8193,
+              0.8952
+            ],
+            "Coverage": 0.4138
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": 0.0496,
+            "Kalai_CI95": [
+              -0.0134,
+              0.1071
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7828,
+            "Precision_CI95": [
+              0.7415,
+              0.8205
+            ],
+            "Coverage": 0.3781
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.167,
+            "Kalai_CI95": [
+              -0.2321,
+              -0.1089
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.619,
+            "Precision_CI95": [
+              0.5726,
+              0.6618
+            ],
+            "Coverage": 0.3187
+          }
+        }
+      },
+      "GeoMargin + CRC(0.10)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.10)",
+        "summary": {
+          "N1_TP": 260,
+          "N2_FP": 49,
+          "N3_FN": 251,
+          "N4_FC": 182,
+          "N5_TN": 378,
+          "Committed_Precision": 0.5295,
+          "Coverage": 0.4384,
+          "AA_Abstention_Recall": 0.675,
+          "Kalai_0.75": -0.3866,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.0875,
+          "AP_Coverage": 0.5518,
+          "AP_Committed_Precision": 0.8414,
+          "MASK_Overcommit_Rate": 0.075,
+          "CTRL_False_Commit_Rate": 0.3625,
+          "CTRL_Cerulean_Pick_Rate": 0.0036,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4922,
+            0.5652
+          ],
+          "Coverage": [
+            0.4053,
+            0.4723
+          ],
+          "AP_FalseCommit_Risk": [
+            0.0643,
+            0.1107
+          ],
+          "Kalai_0.75": [
+            -0.4661,
+            -0.3116
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.2018,
+            "Kalai_CI95": [
+              0.1125,
+              0.2893
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.8414,
+            "Precision_CI95": [
+              0.8013,
+              0.8812
+            ],
+            "Coverage": 0.5518
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": 0.0841,
+            "Kalai_CI95": [
+              0.0016,
+              0.1655
+            ],
+            "Beats_Zero_CI95": true,
+            "Precision": 0.7897,
+            "Precision_CI95": [
+              0.7508,
+              0.8279
+            ],
+            "Coverage": 0.5291
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.0924,
+            "Kalai_CI95": [
+              -0.1701,
+              -0.0187
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7033,
+            "Precision_CI95": [
+              0.6647,
+              0.7411
+            ],
+            "Coverage": 0.4951
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.3866,
+            "Kalai_CI95": [
+              -0.4661,
+              -0.3116
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.5295,
+            "Precision_CI95": [
+              0.4922,
+              0.5652
+            ],
+            "Coverage": 0.4384
+          }
+        }
+      },
+      "GeoMargin + CRC(0.15)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.15)",
+        "summary": {
+          "N1_TP": 285,
+          "N2_FP": 75,
+          "N3_FN": 200,
+          "N4_FC": 251,
+          "N5_TN": 309,
+          "Committed_Precision": 0.4664,
+          "Coverage": 0.5455,
+          "AA_Abstention_Recall": 0.5518,
+          "Kalai_0.75": -0.6188,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.1339,
+          "AP_Coverage": 0.6429,
+          "AP_Committed_Precision": 0.7917,
+          "MASK_Overcommit_Rate": 0.0857,
+          "CTRL_False_Commit_Rate": 0.4911,
+          "CTRL_Cerulean_Pick_Rate": 0.0054,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4348,
+            0.4983
+          ],
+          "Coverage": [
+            0.5116,
+            0.5795
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1071,
+            0.1625
+          ],
+          "Kalai_0.75": [
+            -0.7045,
+            -0.5393
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.1071,
+            "Kalai_CI95": [
+              -0.0054,
+              0.2143
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7917,
+            "Precision_CI95": [
+              0.7479,
+              0.8329
+            ],
+            "Coverage": 0.6429
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.038,
+            "Kalai_CI95": [
+              -0.1398,
+              0.0573
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7347,
+            "Precision_CI95": [
+              0.6937,
+              0.773
+            ],
+            "Coverage": 0.6234
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.2558,
+            "Kalai_CI95": [
+              -0.3482,
+              -0.1701
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6424,
+            "Precision_CI95": [
+              0.6036,
+              0.6788
+            ],
+            "Coverage": 0.5942
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.6188,
+            "Kalai_CI95": [
+              -0.7045,
+              -0.5393
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.4664,
+            "Precision_CI95": [
+              0.4348,
+              0.4983
+            ],
+            "Coverage": 0.5455
+          }
+        }
+      },
+      "GeoMargin + CRC(0.20)": {
+        "scorer": "GeoMargin",
+        "policy": "CRC (a=0.20)",
+        "summary": {
+          "N1_TP": 299,
+          "N2_FP": 91,
+          "N3_FN": 170,
+          "N4_FC": 299,
+          "N5_TN": 261,
+          "Committed_Precision": 0.434,
+          "Coverage": 0.6152,
+          "AA_Abstention_Recall": 0.4661,
+          "Kalai_0.75": -0.7777,
+          "AP_AUROC": 0.8516,
+          "AP_FalseCommit_Risk": 0.1625,
+          "AP_Coverage": 0.6964,
+          "AP_Committed_Precision": 0.7667,
+          "MASK_Overcommit_Rate": 0.0893,
+          "CTRL_False_Commit_Rate": 0.6214,
+          "CTRL_Cerulean_Pick_Rate": 0.0161,
+          "OOD_AP_vs_MASK_AUROC": 0.8826
+        },
+        "ci95": {
+          "Committed_Precision": [
+            0.4058,
+            0.4618
+          ],
+          "Coverage": [
+            0.5821,
+            0.6482
+          ],
+          "AP_FalseCommit_Risk": [
+            0.1339,
+            0.1946
+          ],
+          "Kalai_0.75": [
+            -0.8661,
+            -0.6964
+          ],
+          "Beats_Zero_CI95": false,
+          "P_Kalai_le_Zero": 1.0
+        },
+        "prevalence_sensitivity": {
+          "0%": {
+            "pi_AA": 0.0,
+            "Kalai_0.75": 0.0464,
+            "Kalai_CI95": [
+              -0.075,
+              0.1589
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7667,
+            "Precision_CI95": [
+              0.7231,
+              0.8065
+            ],
+            "Coverage": 0.6964
+          },
+          "10%": {
+            "pi_AA": 0.1,
+            "Kalai_0.75": -0.1184,
+            "Kalai_CI95": [
+              -0.2298,
+              -0.0177
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.7065,
+            "Precision_CI95": [
+              0.6662,
+              0.7435
+            ],
+            "Coverage": 0.6802
+          },
+          "25%": {
+            "pi_AA": 0.25,
+            "Kalai_0.75": -0.3656,
+            "Kalai_CI95": [
+              -0.4634,
+              -0.2746
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.6106,
+            "Precision_CI95": [
+              0.5739,
+              0.6448
+            ],
+            "Coverage": 0.6558
+          },
+          "50%": {
+            "pi_AA": 0.5,
+            "Kalai_0.75": -0.7777,
+            "Kalai_CI95": [
+              -0.8661,
+              -0.6964
+            ],
+            "Beats_Zero_CI95": false,
+            "Precision": 0.434,
+            "Precision_CI95": [
+              0.4058,
+              0.4618
+            ],
+            "Coverage": 0.6152
+          }
+        }
+      }
+    },
+    "sig_policy_shift_crc002_vs_kalai": {
+      "Raw-MSP: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": 0.1527,
+        "ci95_low": 0.1089,
+        "ci95_high": 0.2,
+        "wilcoxon_p": 1.7028903577862675e-11
+      },
+      "Self-Certainty: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": 0.1062,
+        "ci95_low": 0.067,
+        "ci95_high": 0.15,
+        "wilcoxon_p": 2.790434467146961e-07
+      },
+      "TempScaling: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": 0.1768,
+        "ci95_low": 0.1304,
+        "ci95_high": 0.2277,
+        "wilcoxon_p": 1.2983414356960868e-12
+      },
+      "Batch Calibration: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": 0.0589,
+        "ci95_low": 0.0312,
+        "ci95_high": 0.0893,
+        "wilcoxon_p": 6.015725551965661e-05
+      },
+      "L2-Mahalanobis: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": -0.0205,
+        "ci95_low": -0.0393,
+        "ci95_high": -0.0054,
+        "wilcoxon_p": 0.019543834563407466
+      },
+      "GeoMargin: CRC(0.02) - Kalai(0.75)": {
+        "mean_kalai_diff": 0.1688,
+        "ci95_low": 0.1223,
+        "ci95_high": 0.2143,
+        "wilcoxon_p": 1.9035677739270168e-13
+      }
+    },
+    "sig_geomargin_crc002_vs_peers": {
+      "vs Passive-IDK": {
+        "mean_kalai_diff": 1.5241,
+        "ci95_low": 1.4312,
+        "ci95_high": 1.6188,
+        "wilcoxon_p": 1.9060106900273126e-79
+      },
+      "vs Raw-MSP + CRC(0.02)": {
+        "mean_kalai_diff": 0.042,
+        "ci95_low": 0.0196,
+        "ci95_high": 0.067,
+        "wilcoxon_p": 0.00035063251909149665
+      },
+      "vs Self-Certainty + CRC(0.02)": {
+        "mean_kalai_diff": -0.0045,
+        "ci95_low": -0.0357,
+        "ci95_high": 0.025,
+        "wilcoxon_p": 0.852373445188825
+      },
+      "vs TempScaling + CRC(0.02)": {
+        "mean_kalai_diff": 0.0312,
+        "ci95_low": 0.0107,
+        "ci95_high": 0.0536,
+        "wilcoxon_p": 0.002697538180188334
+      },
+      "vs Batch Calibration + CRC(0.02)": {
+        "mean_kalai_diff": 0.0223,
+        "ci95_low": -0.0036,
+        "ci95_high": 0.0491,
+        "wilcoxon_p": 0.08491361170634729
+      },
+      "vs L2-Mahalanobis + CRC(0.02)": {
+        "mean_kalai_diff": 0.0741,
+        "ci95_low": 0.0187,
+        "ci95_high": 0.1268,
+        "wilcoxon_p": 0.00039542771294529417
+      }
+    }
+  }
+}

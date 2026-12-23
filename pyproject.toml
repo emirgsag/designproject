@@ -1,0 +1,15 @@
+[project]
+name = "llm-uncertainty-verification"
+version = "1.0.0"
+description = "Single-pass uncertainty estimation, calibration, stress testing, and monotone conformal risk control on Qwen/Qwen3.8-27B"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.10.0",
+    "numpy>=2.0.0",
+    "scikit-learn>=1.6.0,<1.8",
+    "scipy>=1.14.0",
+    "seaborn>=0.13.0",
+]
+
+[tool.uv]
+package = false
